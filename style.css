@@ -1,0 +1,1109 @@
+body{
+    font-family: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic", sans-serif;
+    overflow-x: hidden;
+    padding: 0;
+    margin:0;
+    background-color:#8abb00;
+
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+header{
+    height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:fixed;
+    width:100%;
+    background-color:transparent;
+    padding-top:20px;
+    z-index:9999;
+    margin-top:5vh;
+}
+
+header h2{
+    position: absolute;
+    left: 100px;
+}
+
+header h3{
+    position:absolute;
+    left:80%;
+    font-size:2.5vh;
+}
+
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-right:20px;
+    background-color:white;
+    height:5vh;
+    margin-bottom:10px;
+    margin-top:0px;
+    border-radius:20px;
+    padding-left:40px;
+    padding-right:40px;
+    font-family:'Oswald', sans-serif;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4); 
+}
+
+nav a{
+    margin-right:10px;
+    margin-left:10px;
+    border-right: 1px solid #ccc;
+    padding-right: 20px;
+    width:20%;
+}
+
+nav a:last-child {
+    border-right: none;
+    padding-right: 0; /* paddingも不要になる */
+}
+
+
+.hero{
+    margin-top:-6vh;
+    height:110vh;
+    width:100%;
+    display:flex;
+    gap:5vw;
+    justify-content:flex-start;
+    align-items: center;
+    justify-content:center;
+    overflow:hidden;
+    position:relative;
+    border-bottom:1px black solid;
+    background-color:#8abb00;
+    overflow-x: hidden;
+}
+
+.film-container::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.9) 50%, 
+        transparent 100%);
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    animation: lightSweep 3s ease-in-out infinite;
+    z-index: 20;
+}
+
+@keyframes lightSweep {
+    0%, 100% { opacity: 0; transform: translateX(-50%) translateY(-100%); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(100%); }
+}
+
+
+/* 親コンテナ */
+.energy-rings {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;  /* クリックを無効化 */
+}
+
+/* 各リング（円） */
+.ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.7);  /* 白い枠線 */
+    border-radius: 50%;  /* 円形にする */
+    animation: expandRing 5s ease-out infinite;  /* アニメーション */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);  /* 光る効果 */
+}
+
+/* 1つ目のリング */
+.ring-1 {
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;  /* 中央配置 */
+    animation-delay: 0s;  /* すぐ開始 */
+}
+
+/* 2つ目のリング */
+.ring-2 {
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+    animation-delay: 1.5s;  /* 1.5秒遅れて開始 */
+}
+
+/* 3つ目のリング */
+.ring-3 {
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+    animation-delay: 3s;  /* 3秒遅れて開始 */
+}
+
+/* アニメーションの動き */
+@keyframes expandRing {
+    0% {
+        transform: scale(0.3);  /* 小さく開始 */
+        opacity: 0;  /* 透明 */
+        border-width: 3px;  /* 太い枠線 */
+    }
+    30% {
+        opacity: 1;  /* 徐々に見える */
+    }
+    100% {
+        transform: scale(3.5);  /* 大きく拡大 */
+        opacity: 0;  /* 透明に消える */
+        border-width: 1.2px;  /* 細い枠線 */
+    }
+}
+
+
+.hero h1{
+    font-size:30vh;
+    background: linear-gradient(to left, #000000, #7b7b7b);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family:'Oswald', sans-serif;
+    z-index:10;
+    margin:-5vh;
+    padding:0;   
+    animation: glitchPulse 1.8s ease-in-out infinite; 
+}
+
+@keyframes glitchPulse {
+    0%, 85%, 100% {
+        filter: drop-shadow(0 0 0 transparent);
+    }
+    88% {
+        filter: drop-shadow(10px 0 0 rgba(255, 0, 0, 1))      /* ズレを大きく */
+                drop-shadow(-10px 0 0 rgba(0, 255, 255, 1));
+    }
+    90% {
+        filter: drop-shadow(-8px 0 0 rgba(255, 0, 0, 0.9))
+                drop-shadow(8px 0 0 rgba(0, 255, 255, 0.9));
+    }
+}
+
+.hero h2{
+    transform:translateX(-50%);
+    writing-mode: vertical-rl;
+    margin: 0;
+    padding: 0;
+    position:absolute;
+    left:50%;
+    top:13%;
+    z-index:1000;
+    font-size:4.5vh;
+    background:white;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-container{
+    display:flex;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+    margin-top:5vh;
+}
+
+
+.image-container {
+    height: calc(80vh - 33vh - 20px);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    
+}
+
+.image-container img {
+    position: absolute; 
+    height: 100%;
+    width:auto;
+    object-fit:cover;
+    min-width: 200%; 
+}
+
+/*フィルム部分*/
+
+ .film-container {
+    width: 350px;
+    height: 110vh;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.4);
+    display: flex;
+    opacity:0.9;
+}
+
+.film-holes-left,
+.film-holes-right {
+    width: 60px;
+    height: 100%;
+    background: #000;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    position: absolute;
+    top: 0;
+}
+
+.film-holes-left {
+    left: 0;
+}
+
+.film-holes-right {
+    right: 0;
+}
+
+.hole {
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.film-strip {
+    display: flex;
+    flex-direction: column;
+    animation: scrollVertical 30s linear infinite;
+    padding: 0;
+    width: 100%;
+}
+
+.film-frame {
+    width: 100%;
+    height: 200px;
+    background: #000;
+    margin: 0 0;
+    border-top: 8px solid #000;
+    border-bottom: 8px solid #000;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.film-frame::before {
+    content: attr(data-frame);
+    position: absolute;
+    left: -70px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.film-frame::after {
+    content: '35MM';
+    position: absolute;
+    right: -70px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.film-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.1) saturate(0.9);
+}
+
+@keyframes scrollVertical {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.film-strip:hover {
+    animation-play-state: paused;
+}
+
+.film-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px);
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0.3;
+}
+
+/* about*/
+.about {
+        width: 100%;
+        padding: 3vh 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+        position:relative;
+        background-color:#8abb00;
+        text-align:center;
+    }
+
+    .about h2{
+        padding-top:80px;
+        font-size:5vh;
+        display:inline-block;
+        border-bottom:2px white solid;
+        color: #fff;
+        text-shadow: 
+            0 4px 8px rgba(0, 0, 0, 0.5),
+            0 0 20px rgba(138, 187, 0, 0.6);
+        z-index:100;
+    }
+
+    .about h1{
+        font-size:13vh;
+        position:absolute;
+        left:20%;
+        opacity:0.1;
+    }
+
+    .points {
+        display: flex;
+        justify-content: center;
+        gap: 3vw;
+        width: 100%;
+        height:50vh;
+        max-width: 1200px;
+        padding: 0 2vw;
+        flex-wrap: wrap;
+        align-items:center;
+    }
+
+    .point {
+        flex: 1 1 250px;
+        max-width: 320px;
+        min-height: 200px;
+        border-radius: 30px;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        background: rgb(245, 235, 220);
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .point h4 {
+        width:30%;
+        margin-bottom: 10px;
+        font-size:3vh;
+        border-bottom:2px black solid;
+    }
+
+    .point p {
+        line-height: 1.5;
+        word-break: break-word;
+    }
+
+.point h5{
+    font-size:3vh;
+}
+
+/*プロジェクトタグ*/
+
+.project {
+    padding:20px;
+    background: rgb(245, 235, 220);
+}
+
+.project h2 {
+    font-size: 32px;
+    margin-top:20px;
+    display:inline-block;
+    border-bottom:2px black solid;
+}
+
+.sign{
+    display:flex;
+    margin-bottom: 5px;
+    margin-left:50px;
+    text-align:center;
+}
+
+.sign a{
+    margin-left:auto;
+    font-size:20px;
+    margin-top:18px;
+    margin-bottom:18px;
+    color:black;
+    border: 3.5px black solid;
+    padding:12px 10px;
+    border-radius:30px;
+    font-weight:bold;
+    transition: transform 0.3s ease;
+    margin-right:5px;
+}
+
+.sign a:hover{
+    transform:translateY(-3px);
+}
+
+.motto-button{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    justify-content:center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.motto-button a{
+    padding:235px 60px;
+    line-height: 500px;
+    font-weight:bold;
+    font-size:25px;
+}
+
+.motto:hover{
+    background: rgb(228, 219, 204);
+
+}
+
+.projects-slider {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 20px 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(245, 235, 220) transparent;
+}
+
+.projects-slider::-webkit-scrollbar {
+    height: 8px;
+}
+
+.projects-slider::-webkit-scrollbar-track {
+    background: rgba(245, 235, 220, 0.2);
+    border-radius: 10px;
+}
+
+.projects-slider::-webkit-scrollbar-thumb {
+    background: rgb(245, 235, 220);
+    border-radius: 10px;
+}
+
+.project-card, .motto-button{
+    display: inline-block;
+    width: 310px;
+    height: 550px;
+    background: rgb(245, 235, 220);
+    border-radius: 15px;
+    margin-right: 20px;
+    margin-left:5px;
+    padding: 20px;
+    white-space: normal;
+    vertical-align: top;
+    transition: transform 0.3s;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 370px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: rgb(78, 140, 88);
+    margin-bottom: 10px;
+}
+
+.project-description {
+    font-size: 14px;
+    color: rgb(92, 148, 102);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.project-tags {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: rgb(118, 159, 115);
+    color: rgb(245, 235, 220);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+/*greetingタグ*/
+
+.greeting{
+    padding:100px 30px;    
+    height:160vh;
+    display: flex;
+    gap:4vh;
+    flex-direction:column;
+    justify-content: center;
+    align-items: center;
+    position:relative;
+    background-color:#8abb00;
+}
+
+.greeting h1{
+    position:absolute;
+    left:30%;
+    top:0vh;
+    opacity:0.1;
+    font-size:16vh;
+}
+
+.greeting h2{
+    display:inline-block;
+    font-size:5vh;
+    border-bottom:2px white solid;
+    color: #fff;
+    text-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(138, 187, 0, 0.6);
+    z-index:1000;
+}
+
+.greeting-content{
+    display:flex;
+    gap:20px;
+    font-size:20px;    
+    background:rgb(245, 235, 220);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    padding:30px;
+    width:70%;
+    border-radius:30px;
+
+}
+
+.greeting-message{
+    margin:2vh 3vh;
+    display:flex;
+    flex-direction:column;
+    gap:0vh;
+}
+
+
+.greeting-img{
+    display:flex;
+    align-items: center;
+}
+
+.greeting img{
+    height:36vh;
+    border-radius:40px;
+    justify-content:center;
+}
+
+/* Q&A */
+
+.qanda h2{
+    display:inline-block;
+    border-bottom:2px white solid;
+    font-size:5vh;
+    color: #fff;
+    text-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(138, 187, 0, 0.6);
+    z-index:1000;
+}
+
+.qanda h1{
+    font-size:15vh;
+    position:absolute;
+    left:30%;
+    opacity:0.1;
+    top:-3vh;
+}
+
+.qanda{
+    padding-top:10vh;
+    height:150vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+    position:relative;
+    background-color:#8abb00;
+
+}
+
+.questions{
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    width:80%;
+    background:rgb(245, 235, 220);
+    margin:30px;
+    border-radius:30px;
+    box-shadow:0 10px 20px rgb(0,0,0,0.3);
+    padding:40px;
+}
+
+.qanda h4{
+    font-size:2.5vh;
+}
+
+.qand p{
+    font-size:1.5vh;
+}
+
+/*フッター*/
+
+footer{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-bottom:10px;
+    height:30px;
+    width:100%;
+    background-color:#6f9702;
+    padding-bottom:20px;
+}
+
+
+/* タブレット（768px以下） */
+/* タブレット（768px以下） */
+@media (max-width: 768px) {
+
+    .film-holes-left {
+        display: none;
+    }
+    .film-holes-right{
+        display:none;
+    }
+    header {
+        margin-top: 2vh;
+        padding-top: 30px;
+    }
+
+    header h2 {
+        left: 20px;
+        font-size: 2vh;
+        display:none;
+    }
+
+    header h3 {
+        left: auto;
+        right: 20px;
+        font-size: 2vh;
+        display:none;
+    }
+
+    nav {
+        padding-left: 20px;
+        padding-right: 20px;
+        height: 4vh;
+        font-size: 12px;
+    }
+
+    nav a {
+        margin-right: 5px;
+        margin-left: 5px;
+        padding-right: 10px;
+    }
+
+    .hero {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .hero h1 {
+        font-size: 15vh;
+    }
+
+    .hero h2 {
+        font-size: 3vh;
+        left: 40%;
+    }
+
+    .film-container {
+        width: 100%;
+        height: 60vh;
+        flex-direction: row;
+    }
+
+    .film-strip {
+        flex-direction: row;
+        animation: scroll 30s linear infinite;
+    }
+
+    @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .film-frame {
+        width: 200px;
+        height: 100%;
+        border-left: 8px solid #000;
+        border-right: 8px solid #000;
+        border-top: none;
+        border-bottom: none;
+    }
+
+    .about {
+        width: 100%;
+        margin: 0 auto;
+        padding-left: 0;
+        padding-right: 0;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .about h1 {
+        font-size: 8vh;
+        left: 50%;
+        top:-3.5vh;
+        transform: translateX(-50%);
+    }
+
+    .about h2 {
+        font-size: 4vh;
+        text-align: center;
+    }
+
+    .points {
+        flex-direction: column;
+        height: auto;
+        gap: 2vh;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 5%;
+    }
+
+    .point {
+        max-width: 90%;
+        width: 90%;
+    }
+
+    .project h2 {
+        font-size: 24px;
+    }
+
+    .sign {
+        flex-direction: column;
+        margin-left: 20px;
+    }
+
+    .sign a {
+        margin-left: 0;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+    .project-card, .motto-button {
+        width: 250px;
+        height: 480px;
+    }
+
+    .project-card img {
+        height: 300px;
+    }
+
+    .greeting {
+        height: auto;
+        padding: 50px 20px;
+    }
+
+    .greeting h1 {
+        font-size: 10vh;
+        left: 10%;
+    }
+
+    .greeting h2 {
+        font-size: 4vh;
+    }
+
+    .greeting-content {
+        flex-direction: column;
+        width: 90%;
+        padding: 20px;
+    }
+
+    .greeting img {
+        height: 50vh;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .qanda {
+        height: auto;
+        padding-top: 5vh;
+    }
+
+    .qanda h1 {
+        font-size: 10vh;
+        left: 10%;
+    }
+
+    .qanda h2 {
+        font-size: 4vh;
+    }
+
+    .questions {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .qanda h4 {
+        font-size: 2vh;
+    }
+}
+
+/* スマートフォン（480px以下） */
+@media (max-width: 480px) {
+    header h2 {
+        left: 10px;
+        font-size: 1.5vh;
+        display:none;
+    }
+
+    header h3 {
+        right: 10px;
+        font-size: 1.5vh;
+        display:none;
+    }
+
+    nav {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+        gap: 5px;
+    }
+
+    nav a {
+        border-right: none;
+        padding-right: 0;
+        margin: 5px 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 10vh;
+    }
+
+    .hero h2 {
+        font-size: 2.5vh;
+    }
+
+    .film-container {
+        width: 100%;
+        height: 50vh;
+    }
+
+    .film-frame {
+        width: 150px;
+    }
+
+    .about {
+        width: 100%;
+        margin: 0 auto;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .about h1 {
+        font-size: 6vh;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .about h2 {
+        font-size: 3vh;
+        text-align: center;
+    }
+
+    .points {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 5%;
+    }
+
+    .point {
+        max-width: 90%;
+        width: 90%;
+    }
+
+    .point h4 {
+        font-size: 2.5vh;
+    }
+
+    .point h5 {
+        font-size: 2.5vh;
+    }
+
+    .project h2 {
+        font-size: 20px;
+    }
+
+    .sign a {
+        font-size: 14px;
+        padding: 10px 8px;
+    }
+
+    .project-card, .motto-button {
+        width: 200px;
+        height: 420px;
+    }
+
+    .project-card img {
+        height: 250px;
+    }
+
+    .motto-button a {
+        padding: 150px 40px;
+        font-size: 20px;
+    }
+
+    .greeting {
+        padding: 30px 15px;
+    }
+
+    .greeting h1 {
+        font-size: 8vh;
+    }
+
+    .greeting h2 {
+        font-size: 3vh;
+    }
+
+    .greeting-content {
+        width: 95%;
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .greeting img {
+        height: 20vh;
+    }
+
+    .qanda h1 {
+        font-size: 8vh;
+    }
+
+    .qanda h2 {
+        font-size: 3vh;
+    }
+
+    .questions {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .qanda h4 {
+        font-size: 1.8vh;
+    }
+}
+
+/* --- スクロール出現アニメーションのためのCSS --- */
+
+/* 初期状態: 非表示で少し下に配置 */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; /* アニメーション速度 */
+}
+
+/* 出現状態: 透明度1、元の位置に戻る */
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Aboutセクション内の要素 */
+.about .scroll-reveal {
+    /* Aboutセクションのタイトルは少し遅れて出現 */
+    transition-delay: 0.1s;
+}
+
+/* Points内のカードを時間差で出現させる */
+.points .point {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    opacity: 0;
+    transform: translateY(30px);
+}
+.points .point:nth-child(1) { transition-delay: 0.2s; }
+.points .point:nth-child(2) { transition-delay: 0.4s; }
+.points .point:nth-child(3) { transition-delay: 0.6s; }
+
+.points .point.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Greetingセクション内の要素 */
+.greeting-content {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    opacity: 0;
+    transform: translateX(-30px); /* 左からスライドイン */
+}
+.greeting-content:nth-child(2) { transition-delay: 0.3s; }
+.greeting-content:nth-child(3) { transition-delay: 0.6s; }
+
+.greeting-content.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Q&Aセクション内の要素 */
+.questions {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    opacity: 0;
+    transform: scale(0.95); /* 少し縮小した状態から */
+    transition-delay: 0.2s;
+}
+
+.questions.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
